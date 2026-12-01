@@ -9,7 +9,8 @@ def calibrate_imag(imagen, metadato, U="T"):
     """
     Calibrar una imagen de GOES L1b según el metadato.
     """
-    canal = int(metadato["band_id"][:])
+    bid = metadato["band_id"]
+    canal = int(np.ravel(getattr(bid, "values", bid))[0])
     print("Calibrando la imagen", canal)
     imag_cal = imagen.copy()
     if canal >= 7:
